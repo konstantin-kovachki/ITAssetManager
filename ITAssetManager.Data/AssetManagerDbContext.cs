@@ -6,10 +6,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
 
 namespace ITAssetManager.Data
 {
-    public class AssetManagerDbContext : IdentityDbContext<ApplicationUser>
+    public class AssetManagerDbContext : IdentityDbContext<IdentityUser>
     {
         public AssetManagerDbContext(DbContextOptions<AssetManagerDbContext> options)
             :base(options)
