@@ -32,6 +32,10 @@ namespace ITAssetManager.DataModels
 
         public AssetStatus Status { get; set; }
 
+        public bool IsDeleted { get; set; }
+
+        [Timestamp]
+        public byte[] RowVersion { get; set; } = null!;
 
         [ForeignKey(nameof(AssetCategory))]
         public int AssetCategoryId { get; set; }
@@ -43,5 +47,7 @@ namespace ITAssetManager.DataModels
         public int DepartmentId { get; set; }
 
         public Department Department { get; set; } = null!;
+
+        public ICollection<AssetAssignment> Assignments { get; set; } = new HashSet<AssetAssignment>();
     }
 }

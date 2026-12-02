@@ -25,5 +25,14 @@ namespace ITAssetManager.GCommon
         // ----- Department -----
         public const int DepartmentNameMaxLength = 50;
         public const int DepartmentDescriptionMaxLength = 250;
+
+        // ----- Employee -----
+        public const int EmployeeFirstNameMaxLength = 50;
+        public const int EmployeeLastNameMaxLength = 50;
+        public const int EmployeeEmailMaxLength = 100;
+        public const int EmployeeJobTitleMaxLength = 100;
+
+        // ----- AssetAssignment -----
+        public const int AssignmentNotesMaxLength = 250;
     }
 }

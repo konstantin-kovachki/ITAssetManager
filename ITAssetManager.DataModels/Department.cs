@@ -21,5 +21,7 @@ namespace ITAssetManager.DataModels
         public string? Description { get; set; }
 
         public ICollection<Asset> Assets { get; set; } = new HashSet<Asset>();
+
+        public ICollection<Employee> Employees { get; set; } = new HashSet<Employee>();
     }
 }

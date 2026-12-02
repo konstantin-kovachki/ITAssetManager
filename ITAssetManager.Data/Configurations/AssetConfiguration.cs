@@ -1,11 +1,6 @@
 ﻿using ITAssetManager.DataModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ITAssetManager.Data.Configurations
 {
@@ -14,6 +9,8 @@ namespace ITAssetManager.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Asset> entity)
         {
+            entity
+               .HasQueryFilter(a => a.IsDeleted == false);
 
             entity
                 .Property(a => a.PurchasePrice)
