@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ITAssetManager.Data", "ITAs
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ITAssetManager.DataModels", "ITAssetManager.DataModels\ITAssetManager.DataModels.csproj", "{F7C7A52D-7501-467F-ABF1-50C4F692D62B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ITAssetManager.Web.Infrastructure", "ITAssetManager.Web.Infrastructure\ITAssetManager.Web.Infrastructure.csproj", "{4F4D6907-6ED3-4459-9E1A-116CEB2744E6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,10 @@ Global
 		{F7C7A52D-7501-467F-ABF1-50C4F692D62B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F7C7A52D-7501-467F-ABF1-50C4F692D62B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F7C7A52D-7501-467F-ABF1-50C4F692D62B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F4D6907-6ED3-4459-9E1A-116CEB2744E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F4D6907-6ED3-4459-9E1A-116CEB2744E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F4D6907-6ED3-4459-9E1A-116CEB2744E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F4D6907-6ED3-4459-9E1A-116CEB2744E6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

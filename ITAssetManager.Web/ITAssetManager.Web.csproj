@@ -28,6 +28,7 @@
     <ProjectReference Include="..\ITAssetManager.GCommon\ITAssetManager.GCommon.csproj" />
     <ProjectReference Include="..\ITAssetManager.Services.Core\ITAssetManager.Services.Core.csproj" />
     <ProjectReference Include="..\ITAssetManager.ViewModels\ITAssetManager.ViewModels.csproj" />
+    <ProjectReference Include="..\ITAssetManager.Web.Infrastructure\ITAssetManager.Web.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,8 @@
 using ITAssetManager.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using ITAssetManager.Data.Repositories;
+using ITAssetManager.Web.Infrastructure.Extensions;
 
 namespace ITAssetManager.Web
 {
@@ -28,6 +30,7 @@ namespace ITAssetManager.Web
             })
             .AddEntityFrameworkStores<AssetManagerDbContext>();
 
+            builder.Services.RegisterRepositories(typeof(AssetRepository));
 
             builder.Services.AddControllersWithViews();
 
