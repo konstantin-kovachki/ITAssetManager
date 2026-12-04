@@ -5,6 +5,7 @@ using ITAssetManager.Data.Repositories;
 using ITAssetManager.Web.Infrastructure.Extensions;
 using ITAssetManager.Data.Seeding;
 using ITAssetManager.Data.Seeding.Contracts;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ITAssetManager.Web
 {
@@ -37,7 +38,10 @@ namespace ITAssetManager.Web
 
             builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
 
             var app = builder.Build();
 
