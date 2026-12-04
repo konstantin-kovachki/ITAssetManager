@@ -28,7 +28,7 @@ namespace ITAssetManager.Web
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
             {
-                options.SignIn.RequireConfirmedAccount = false;
+                builder.Configuration.GetSection("Identity").Bind(options);
             })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<AssetManagerDbContext>();
