@@ -3,12 +3,14 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ITAssetManager.Data.Repositories;
 using ITAssetManager.Web.Infrastructure.Extensions;
+using ITAssetManager.Data.Seeding;
+using ITAssetManager.Data.Seeding.Contracts;
 
 namespace ITAssetManager.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -28,9 +30,12 @@ namespace ITAssetManager.Web
             {
                 options.SignIn.RequireConfirmedAccount = false;
             })
+            .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<AssetManagerDbContext>();
 
             builder.Services.RegisterRepositories(typeof(AssetRepository));
+
+            builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
 
             builder.Services.AddControllersWithViews();
 
@@ -60,7 +65,9 @@ namespace ITAssetManager.Web
                 pattern: "{controller=Home}/{action=Index}/{id?}");
             app.MapRazorPages();
 
-            app.Run();
+            await app.SeedIdentityAsync();
+
+            await app.RunAsync();
         }
     }
 }
