@@ -81,6 +81,190 @@ namespace ITAssetManager.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Assets");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AssetCategoryId = 1,
+                            DepartmentId = 1,
+                            Description = "15.6\" business laptop, Intel i5, 16 GB RAM.",
+                            IsDeleted = false,
+                            Name = "Dell Latitude 5540",
+                            PurchaseDate = new DateTime(2025, 3, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 1149.00m,
+                            SerialNumber = "DL5540-0001",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AssetCategoryId = 1,
+                            DepartmentId = 2,
+                            Description = "15.6\" business laptop, Intel i5, 16 GB RAM.",
+                            IsDeleted = false,
+                            Name = "Dell Latitude 5540",
+                            PurchaseDate = new DateTime(2025, 3, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 1149.00m,
+                            SerialNumber = "DL5540-0002",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AssetCategoryId = 1,
+                            DepartmentId = 1,
+                            Description = "14\" laptop, AMD Ryzen 7, 32 GB RAM.",
+                            IsDeleted = false,
+                            Name = "Lenovo ThinkPad T14",
+                            PurchaseDate = new DateTime(2024, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 1390.50m,
+                            SerialNumber = "LT14-1001",
+                            Status = "UnderRepair"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AssetCategoryId = 1,
+                            DepartmentId = 4,
+                            Description = "13\" laptop for design work.",
+                            IsDeleted = false,
+                            Name = "MacBook Air 13 M3",
+                            PurchaseDate = new DateTime(2025, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 1299.00m,
+                            SerialNumber = "MBA13-2201",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AssetCategoryId = 2,
+                            DepartmentId = 2,
+                            Description = "Small form factor office PC.",
+                            IsDeleted = false,
+                            Name = "HP EliteDesk 800 G9",
+                            PurchaseDate = new DateTime(2024, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 899.99m,
+                            SerialNumber = "HPED-3301",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AssetCategoryId = 2,
+                            DepartmentId = 3,
+                            Description = "Small form factor office PC.",
+                            IsDeleted = false,
+                            Name = "HP EliteDesk 800 G9",
+                            PurchaseDate = new DateTime(2024, 2, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 899.99m,
+                            SerialNumber = "HPED-3302",
+                            Status = "Retired"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AssetCategoryId = 3,
+                            DepartmentId = 1,
+                            Description = "27\" 4K USB-C monitor.",
+                            IsDeleted = false,
+                            Name = "Dell UltraSharp U2723QE",
+                            PurchaseDate = new DateTime(2025, 1, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 589.00m,
+                            SerialNumber = "DU27-4401",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AssetCategoryId = 3,
+                            DepartmentId = 3,
+                            Description = "24\" Full HD monitor.",
+                            IsDeleted = false,
+                            Name = "LG 24MP400",
+                            PurchaseDate = new DateTime(2023, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 129.90m,
+                            SerialNumber = "LG24-4402",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AssetCategoryId = 4,
+                            DepartmentId = 4,
+                            Description = "Company smartphone, 256 GB.",
+                            IsDeleted = false,
+                            Name = "Samsung Galaxy S24",
+                            PurchaseDate = new DateTime(2025, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 849.00m,
+                            SerialNumber = "SGS24-5501",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AssetCategoryId = 4,
+                            DepartmentId = 2,
+                            Description = "Company smartphone, 128 GB.",
+                            IsDeleted = false,
+                            Name = "iPhone 15",
+                            PurchaseDate = new DateTime(2024, 10, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 929.00m,
+                            SerialNumber = "IP15-5502",
+                            Status = "UnderRepair"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AssetCategoryId = 5,
+                            DepartmentId = 1,
+                            Description = "Wireless keyboard and mouse set.",
+                            IsDeleted = false,
+                            Name = "Logitech MX Keys Combo",
+                            PurchaseDate = new DateTime(2025, 2, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 159.00m,
+                            SerialNumber = "LMX-6601",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AssetCategoryId = 5,
+                            DepartmentId = 3,
+                            Description = "Monochrome laser printer.",
+                            IsDeleted = false,
+                            Name = "Brother HL-L2350DW",
+                            PurchaseDate = new DateTime(2023, 5, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 179.00m,
+                            SerialNumber = "BRHL-6602",
+                            Status = "Retired"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AssetCategoryId = 5,
+                            DepartmentId = 4,
+                            Description = "Wireless headset for calls.",
+                            IsDeleted = false,
+                            Name = "Jabra Evolve2 65",
+                            PurchaseDate = new DateTime(2025, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 219.00m,
+                            SerialNumber = "JE65-6603",
+                            Status = "InStorage"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AssetCategoryId = 1,
+                            DepartmentId = 3,
+                            Description = "14\" laptop, AMD Ryzen 7, 32 GB RAM.",
+                            IsDeleted = false,
+                            Name = "Lenovo ThinkPad T14",
+                            PurchaseDate = new DateTime(2024, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PurchasePrice = 1390.50m,
+                            SerialNumber = "LT14-1002",
+                            Status = "InStorage"
+                        });
                 });
 
             modelBuilder.Entity("ITAssetManager.DataModels.AssetAssignment", b =>
