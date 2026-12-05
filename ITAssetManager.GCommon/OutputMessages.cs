@@ -27,6 +27,10 @@ namespace ITAssetManager.GCommon
             public const string EditedMessage = "Asset \"{0}\" was updated successfully.";
             public const string DeletedMessage = "Asset \"{0}\" was deleted.";
             public const string RestoredMessage = "Asset \"{0}\" was restored.";
+
+            public const string InUseSetAutomaticallyMessage = "\"In use\" is set automatically when the asset is assigned to an employee.";
+            public const string AssignedAssetStatusLockedMessage = "This asset is assigned to an employee. Return it before changing its status.";
+            public const string AssignedAssetCannotBeDeletedMessage = "This asset is assigned to an employee. Return it before deleting it.";
         }
     }
 }
