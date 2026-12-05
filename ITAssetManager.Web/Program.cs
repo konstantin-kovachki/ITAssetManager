@@ -6,7 +6,7 @@ using ITAssetManager.Services.AutoMapping;
 using ITAssetManager.Services.Core;
 //using ITAssetManager.Services.Mapping;
 using ITAssetManager.Services.Models.Assets;
-//using ITAssetManager.ViewModels.Assets;
+using ITAssetManager.ViewModels.Assets;
 using ITAssetManager.Web.Infrastructure.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -44,7 +44,8 @@ namespace ITAssetManager.Web
             builder.Services.RegisterApplicationServices(typeof(AssetService));
 
             AutoMapperConfig.RegisterMappings(
-                typeof(AssetAllDto).Assembly);
+                typeof(AssetAllDto).Assembly,
+                typeof(AssetIndexViewModel).Assembly);
 
             builder.Services.AddSingleton(AutoMapperConfig.MapperInstance);
 

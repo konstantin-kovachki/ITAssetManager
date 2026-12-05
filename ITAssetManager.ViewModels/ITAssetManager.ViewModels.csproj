@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ITAssetManager.GCommon\ITAssetManager.GCommon.csproj" />
+    <ProjectReference Include="..\ITAssetManager.Services.Models\ITAssetManager.Services.Models.csproj" />
   </ItemGroup>
 
 </Project>

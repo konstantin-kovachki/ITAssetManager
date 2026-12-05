@@ -1,0 +1,55 @@
+﻿@using ITAssetManager.GCommon
+@model ITAssetManager.ViewModels.Assets.AssetsIndexViewModel
+
+@{
+    ViewData["Title"] = "Assets";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Assets</h1>
+    <span class="text-muted">@Model.TotalCount found</span>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-12 col-md-6">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Search by name or serial number" />
+    </div>
+    <div class="col-8 col-md-4">
+
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<AssetStatus>()" class="form-select">
+            <option value="">All statuses</option>
+        </select>
+    </div>
+    <div class="col-4 col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@if (!Model.Assets.Any())
+{
+    <div class="alert alert-info">No assets match your search.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var asset in Model.Assets)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">@asset.Name</h2>
+                        <p class="card-text text-muted small mb-2">S/N: @asset.SerialNumber</p>
+                        <p class="card-text mb-1">@asset.AssetCategoryName · @asset.DepartmentName</p>
+                        <span class="badge bg-secondary">@asset.Status</span>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a asp-action="Details" asp-route-id="@asset.Id" class="btn btn-outline-primary btn-sm">Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<partial name="_PaginationPartial" model="Model.Pagination" />
+
