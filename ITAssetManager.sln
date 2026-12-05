@@ -27,6 +27,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ITAssetManager.Services.Aut
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ITAssetManager.Services.Models", "ITAssetManager.Services.Models\ITAssetManager.Services.Models.csproj", "{4455F0DA-8E53-41AD-999D-6A688CE7A729}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{70B6D64A-9E82-43D3-B226-E7C30FB5C217}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ITAssetManager.Services.Tests", "ITAssetManager.Services.Tests\ITAssetManager.Services.Tests.csproj", "{69740F4F-4754-409E-9353-6AFBF6B3C7FB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +73,10 @@ Global
 		{4455F0DA-8E53-41AD-999D-6A688CE7A729}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4455F0DA-8E53-41AD-999D-6A688CE7A729}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4455F0DA-8E53-41AD-999D-6A688CE7A729}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69740F4F-4754-409E-9353-6AFBF6B3C7FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69740F4F-4754-409E-9353-6AFBF6B3C7FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69740F4F-4754-409E-9353-6AFBF6B3C7FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69740F4F-4754-409E-9353-6AFBF6B3C7FB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -81,6 +89,7 @@ Global
 		{F7C7A52D-7501-467F-ABF1-50C4F692D62B} = {3A57929D-F098-445C-B2D3-CBA37A45C7C9}
 		{F25FE83D-D87D-4421-85DF-A947E5D6DA86} = {4C45B09A-4D41-4C76-B6A2-28FCB864378E}
 		{4455F0DA-8E53-41AD-999D-6A688CE7A729} = {4C45B09A-4D41-4C76-B6A2-28FCB864378E}
+		{69740F4F-4754-409E-9353-6AFBF6B3C7FB} = {70B6D64A-9E82-43D3-B226-E7C30FB5C217}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {60CDC3C2-E6F2-41B5-A93C-882EC0ECC3AE}

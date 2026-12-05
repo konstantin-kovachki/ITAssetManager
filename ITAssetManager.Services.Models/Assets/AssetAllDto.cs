@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace ITAssetManager.Services.Models.Assets
 {
-    public class AssetAllDto : IMapFrom<Asset>
+    public class AssetAllDto : IMapFrom<Asset>  
     {
         public int Id { get; set; }
 

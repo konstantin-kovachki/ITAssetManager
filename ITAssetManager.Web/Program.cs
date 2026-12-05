@@ -4,7 +4,7 @@ using ITAssetManager.Data.Seeding;
 using ITAssetManager.Data.Seeding.Contracts;
 using ITAssetManager.Services.AutoMapping;
 using ITAssetManager.Services.Core;
-//using ITAssetManager.Services.Mapping;
+//using ITAssetManager.Services.AutoMapping;
 using ITAssetManager.Services.Models.Assets;
 using ITAssetManager.ViewModels.Assets;
 using ITAssetManager.Web.Infrastructure.Extensions;
