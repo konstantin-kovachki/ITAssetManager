@@ -1,0 +1,75 @@
+﻿@model ITAssetManager.ViewModels.Admin.AssetManagement.AssetFormViewModel
+
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="SerialNumber" class="form-label"></label>
+        <input asp-for="SerialNumber" class="form-control" />
+        <span asp-validation-for="SerialNumber" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="PurchaseDate" class="form-label"></label>
+        <input asp-for="PurchaseDate" class="form-control" />
+        <span asp-validation-for="PurchaseDate" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="PurchasePrice" class="form-label"></label>
+        <input asp-for="PurchasePrice" class="form-control" step="0.01" />
+        <span asp-validation-for="PurchasePrice" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="AssetCategoryId" class="form-label"></label>
+      
+        <select asp-for="AssetCategoryId" asp-items='new SelectList(Model.Categories, "Id", "Name" )' class="form-select">
+            <option value="">-- choose --</option>
+        </select>
+        <span asp-validation-for="AssetCategoryId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-for="DepartmentId" asp-items='new SelectList(Model.Departments, " Id", "Name" )' class="form-select">
+            <option value="">-- choose --</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Status" class="form-label"></label>
+        @if (Model.IsStatusLocked)
+        {
+        
+            <input type="hidden" asp-for="Status" />
+            <select class="form-select" disabled>
+                <option>@AssetStatus.InUse.ToDisplayName()</option>
+            </select>
+            <div class="form-text">Return the asset to change its status.</div>
+        }
+        else
+        {
+     
+            <select asp-for="Status" class="form-select"
+                    asp-items="Html.GetEnumSelectList<AssetStatus>().Where(s => s.Value != ((int)AssetStatus.InUse).ToString())">
+            </select>
+        }
+        <span asp-validation-for="Status" class="text-danger small"></span>
+    </div>
+</div>
+

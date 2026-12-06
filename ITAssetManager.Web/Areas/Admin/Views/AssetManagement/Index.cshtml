@@ -1,0 +1,78 @@
+﻿@model ITAssetManager.ViewModels.Admin.AssetManagement.AssetsManageIndexViewModel
+
+@{
+    ViewData["Title"] = "Manage assets";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">Manage assets</h1>
+    <a asp-action="Create" class="btn btn-success">+ Add asset</a>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-9 col-md-10">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Search by name or serial number" />
+    </div>
+    <div class="col-3 col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<p class="text-muted small">@Model.TotalCount assets (including deleted)</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Serial number</th>
+                <th class="d-none d-md-table-cell">Category</th>
+                <th class="d-none d-md-table-cell">Department</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var asset in Model.Assets)
+            {
+                <tr class="@(asset.IsDeleted ? "table-secondary text-muted" : "")">
+                    <td>
+                        @asset.Name
+                        @if (asset.IsDeleted)
+                        {
+                            <span class="badge bg-danger ms-1">Deleted</span>
+                        }
+                    </td>
+                    <td>@asset.SerialNumber</td>
+                    <td class="d-none d-md-table-cell">@asset.AssetCategoryName</td>
+                    <td class="d-none d-md-table-cell">@asset.DepartmentName</td>
+                    <td>@asset.Status</td>
+                    <td class="text-end text-nowrap">
+                        @if (!asset.IsDeleted)
+                        {
+                            <a asp-action="Edit" asp-route-id="@asset.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        }
+
+                        <form asp-action="ToggleDelete" asp-route-id="@asset.Id" method="post" class="d-inline">
+                            @if (asset.IsDeleted)
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        disabled="@asset.IsInUse"
+                                        title="@(asset.IsInUse ? "Return the asset before deleting it" : "")">
+                                    Delete
+                                </button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_PaginationPartial" model="Model.Pagination" />
+

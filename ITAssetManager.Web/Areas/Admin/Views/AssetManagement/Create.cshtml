@@ -1,0 +1,20 @@
+﻿@model ITAssetManager.ViewModels.Admin.AssetManagement.AssetFormViewModel
+
+@{
+    ViewData["Title"] = "Add asset";
+}
+
+<h1 class="h3 mb-3">Add asset</h1>
+
+<form asp-action="Create" method="post">
+    <partial name="_AssetFormFields" model="Model" />
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success">Create</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

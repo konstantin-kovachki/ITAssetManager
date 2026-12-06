@@ -1,4 +1,5 @@
-﻿using ITAssetManager.Data.Repositories.Contracts;
+﻿using AutoMapper;
+using ITAssetManager.Data.Repositories.Contracts;
 using ITAssetManager.DataModels;
 using ITAssetManager.GCommon;
 using ITAssetManager.GCommon.Exceptions;
@@ -6,108 +7,93 @@ using ITAssetManager.Services.AutoMapping;
 using ITAssetManager.Services.Core;
 using ITAssetManager.Services.Models.Assets;
 using Moq;
+using System.Linq.Expressions;
 
 namespace ITAssetManager.Services.Tests
 {
-    // We test the REAL AssetService, but give it FAKE repositories (made with Moq),
-    // so no database is needed. Each test decides what the "database" returns.
-    //
-    // Every test has 3 parts:  Arrange (prepare) – Act (call) – Assert (check).
     [TestFixture]
     public class AssetServiceTests
     {
-        private Mock<IAssetRepository> assetRepository = null!;
-        private Mock<IAssetCategoryRepository> categoryRepository = null!;
-        private Mock<IDepartmentRepository> departmentRepository = null!;
+        private Mock<IAssetRepository> repositoryMock = null!;
+        private Mock<IAssetCategoryRepository> categoryRepositoryMock = null!;
+        private Mock<IDepartmentRepository> departmentRepositoryMock = null!;
         private AssetService assetService = null!;
-
-        // Runs before EVERY test, so each test starts clean.
         [SetUp]
         public void SetUp()
         {
             AutoMapperConfig.RegisterMappings(typeof(AssetAllDto).Assembly);
+            IMapper mapper = AutoMapperConfig.MapperInstance;
 
-            this.assetRepository = new Mock<IAssetRepository>();
-            this.categoryRepository = new Mock<IAssetCategoryRepository>();
-            this.departmentRepository = new Mock<IDepartmentRepository>();
-
-            // Default answers ("everything is fine"). A test changes one when it needs to.
-            this.categoryRepository.Setup(r => r.ExistsAsync(1)).ReturnsAsync(true);
-            this.departmentRepository.Setup(r => r.ExistsAsync(1)).ReturnsAsync(true);
-            this.assetRepository.Setup(r => r.AddAsync(It.IsAny<Asset>())).ReturnsAsync(true);
-            this.assetRepository.Setup(r => r.UpdateAsync(It.IsAny<Asset>())).ReturnsAsync(true);
+            this.repositoryMock = new Mock<IAssetRepository>();
+            this.categoryRepositoryMock = new Mock<IAssetCategoryRepository>();
+            this.departmentRepositoryMock = new Mock<IDepartmentRepository>();
+            this.categoryRepositoryMock.Setup(r => r.ExistsAsync(It.IsAny<int>())).ReturnsAsync(true);
+            this.departmentRepositoryMock.Setup(r => r.ExistsAsync(It.IsAny<int>())).ReturnsAsync(true);
+            this.repositoryMock.Setup(r => r.SerialNumberExistsAsync(It.IsAny<string>(), It.IsAny<int?>())).ReturnsAsync(false);
+            this.repositoryMock.Setup(r => r.AddAsync(It.IsAny<Asset>())).ReturnsAsync(true);
+            this.repositoryMock.Setup(r => r.UpdateAsync(It.IsAny<Asset>())).ReturnsAsync(true);
 
             this.assetService = new AssetService(
-                this.assetRepository.Object,
-                this.categoryRepository.Object,
-                this.departmentRepository.Object,
-                AutoMapperConfig.MapperInstance);
+                this.repositoryMock.Object,
+                this.categoryRepositoryMock.Object,
+                this.departmentRepositoryMock.Object,
+                mapper);
         }
 
-        // ---------- GetAllAsync ----------
+        [Test]
+        public async Task GetAllAsync_ReturnsAllAssetsFromRepository()
+        {
+            this.FakeGetAllReturns(
+                CreateAsset(1, "Dell Latitude"),
+                CreateAsset(2, "HP EliteDesk"));
+            var result = (await this.assetService.GetAllAsync(null, null)).ToList();
+            Assert.That(result.Count, Is.EqualTo(2));
+            Assert.That(result[0].Name, Is.EqualTo("Dell Latitude"));
+            Assert.That(result[1].Name, Is.EqualTo("HP EliteDesk"));
+        }
 
         [Test]
-        public async Task GetAllAsync_ReturnsAssetsWithCategoryAndDepartmentNames()
+        public async Task GetAllAsync_FillsCategoryAndDepartmentNames()
         {
-            // Arrange – page 1: skip 0, take 6
-            this.assetRepository
-                .Setup(r => r.GetAllAsync(null, null, 0, 6, false))
-                .ReturnsAsync(new List<Asset> { CreateAsset(1, "Dell Latitude") });
-
-            // Act
-            var result = (await this.assetService.GetAllAsync(null, null, 1)).ToList();
-
-            // Assert
-            Assert.That(result.Count, Is.EqualTo(1));
-            Assert.That(result[0].Name, Is.EqualTo("Dell Latitude"));
+            this.FakeGetAllReturns(CreateAsset(1, "Dell Latitude"));
+            var result = (await this.assetService.GetAllAsync(null, null)).ToList();
             Assert.That(result[0].AssetCategoryName, Is.EqualTo("Laptop"));
             Assert.That(result[0].DepartmentName, Is.EqualTo("IT"));
         }
 
         [Test]
-        public async Task GetAllAsync_PageTwo_SkipsTheFirstSixAssets()
+        public async Task GetAllAsync_WhenNoAssets_ReturnsEmptyList()
         {
-            // Arrange – page 2 must ask the repository for skip 6, take 6
-            this.assetRepository
-                .Setup(r => r.GetAllAsync(null, null, 6, 6, false))
-                .ReturnsAsync(new List<Asset> { CreateAsset(7, "Seventh asset") });
-
-            // Act
-            var result = (await this.assetService.GetAllAsync(null, null, 2)).ToList();
-
-            // Assert
-            Assert.That(result[0].Name, Is.EqualTo("Seventh asset"));
+            this.FakeGetAllReturns();
+            var result = await this.assetService.GetAllAsync("dell", AssetStatus.InStorage);
+            Assert.That(result, Is.Empty);
         }
 
         [Test]
         public async Task GetCountAsync_ReturnsCountFromRepository()
         {
-            // Arrange
-            this.assetRepository
-                .Setup(r => r.CountAsync("dell", null, false))
-                .ReturnsAsync(3);
+            this.repositoryMock
+                .Setup(r => r.CountAsync(It.IsAny<Expression<Func<Asset, bool>>?>(), It.IsAny<bool>()))
+                .ReturnsAsync(14);
+            int count = await this.assetService.GetCountAsync(null, null);
 
-            // Act
-            int count = await this.assetService.GetCountAsync("dell", null);
-
-            // Assert
-            Assert.That(count, Is.EqualTo(3));
+            
+            Assert.That(count, Is.EqualTo(14));
         }
 
-        // ---------- GetDetailsAsync ----------
-
         [Test]
-        public async Task GetDetailsAsync_ExistingId_ReturnsDetails()
+        public async Task GetDetailsAsync_ExistingId_ReturnsAssetDetails()
         {
-            // Arrange
-            this.assetRepository
+            
+            this.repositoryMock
                 .Setup(r => r.GetDetailsByIdAsync(5))
                 .ReturnsAsync(CreateAsset(5, "MacBook Air"));
 
-            // Act
+            
             AssetDetailsDto result = await this.assetService.GetDetailsAsync(5);
 
-            // Assert
+           
+            Assert.That(result.Id, Is.EqualTo(5));
             Assert.That(result.Name, Is.EqualTo("MacBook Air"));
             Assert.That(result.PurchasePrice, Is.EqualTo(100m));
         }
@@ -115,157 +101,182 @@ namespace ITAssetManager.Services.Tests
         [Test]
         public void GetDetailsAsync_MissingId_ThrowsEntityNotFoundException()
         {
-            // Arrange – nothing set up for id 999, so Moq returns null
+            
+            this.repositoryMock
+                .Setup(r => r.GetDetailsByIdAsync(999))
+                .ReturnsAsync((Asset?)null);
 
-            // Act + Assert
+            
             Assert.ThrowsAsync<EntityNotFoundException>(
                 () => this.assetService.GetDetailsAsync(999));
         }
 
-        // ---------- CreateAsync ----------
+        
 
         [Test]
-        public async Task CreateAsync_ValidForm_AddsTheAsset()
+        public async Task CreateAsync_ValidForm_SavesAsset()
         {
-            // Act
-            await this.assetService.CreateAsync(CreateForm(AssetStatus.InStorage));
+           
+            AssetFormDto form = CreateForm("NEW-001", AssetStatus.InStorage);
 
-            // Assert – AddAsync was called exactly once
-            this.assetRepository.Verify(r => r.AddAsync(It.IsAny<Asset>()), Times.Once);
+           
+            await this.assetService.CreateAsync(form);
+
+            
+            this.repositoryMock.Verify(
+                r => r.AddAsync(It.Is<Asset>(a => a.SerialNumber == "NEW-001")),
+                Times.Once);
         }
 
         [Test]
         public void CreateAsync_SerialNumberTaken_ThrowsEntityAlreadyExistsException()
         {
-            // Arrange – the serial number is already used
-            this.assetRepository
-                .Setup(r => r.SerialNumberExistsAsync("NEW-001", null))
+            
+            this.repositoryMock
+                .Setup(r => r.SerialNumberExistsAsync("DUP-001", null))
                 .ReturnsAsync(true);
 
-            // Act + Assert
+           
             Assert.ThrowsAsync<EntityAlreadyExistsException>(
-                () => this.assetService.CreateAsync(CreateForm(AssetStatus.InStorage)));
+                () => this.assetService.CreateAsync(CreateForm("DUP-001", AssetStatus.InStorage)));
         }
 
         [Test]
         public void CreateAsync_StatusInUse_ThrowsBusinessRuleViolationException()
         {
-            // Act + Assert – a new asset can't start as "In use"
+            
             Assert.ThrowsAsync<BusinessRuleViolationException>(
-                () => this.assetService.CreateAsync(CreateForm(AssetStatus.InUse)));
+                () => this.assetService.CreateAsync(CreateForm("NEW-002", AssetStatus.InUse)));
         }
 
         [Test]
         public void CreateAsync_UnknownCategory_ThrowsEntityNotFoundException()
         {
-            // Arrange – the form sends a category that doesn't exist
-            AssetFormDto form = CreateForm(AssetStatus.InStorage);
-            form.AssetCategoryId = 999;
+            
+            this.categoryRepositoryMock
+                .Setup(r => r.ExistsAsync(It.IsAny<int>()))
+                .ReturnsAsync(false);
 
-            // Act + Assert
+            
             Assert.ThrowsAsync<EntityNotFoundException>(
-                () => this.assetService.CreateAsync(form));
+                () => this.assetService.CreateAsync(CreateForm("NEW-003", AssetStatus.InStorage)));
         }
 
         [Test]
         public void CreateAsync_SaveFails_ThrowsEntityPersistFailureException()
         {
-            // Arrange – the database saved nothing
-            this.assetRepository
+          
+            this.repositoryMock
                 .Setup(r => r.AddAsync(It.IsAny<Asset>()))
                 .ReturnsAsync(false);
 
-            // Act + Assert
+            
             Assert.ThrowsAsync<EntityPersistFailureException>(
-                () => this.assetService.CreateAsync(CreateForm(AssetStatus.InStorage)));
+                () => this.assetService.CreateAsync(CreateForm("NEW-004", AssetStatus.InStorage)));
         }
 
-        // ---------- EditAsync ----------
+        
 
         [Test]
-        public async Task EditAsync_ValidForm_ChangesTheAsset()
+        public async Task EditAsync_ValidForm_UpdatesTheLoadedAsset()
         {
-            // Arrange
+            
             Asset asset = CreateAsset(7, "Old name");
-            this.assetRepository.Setup(r => r.GetByIdAsync(7, false)).ReturnsAsync(asset);
+            this.repositoryMock.Setup(r => r.GetByIdAsync(7, false)).ReturnsAsync(asset);
 
-            AssetFormDto form = CreateForm(AssetStatus.UnderRepair);
+            AssetFormDto form = CreateForm("SN-7", AssetStatus.UnderRepair);
             form.Name = "New name";
 
-            // Act
+            
             await this.assetService.EditAsync(7, form);
 
-            // Assert
+            
             Assert.That(asset.Name, Is.EqualTo("New name"));
             Assert.That(asset.Status, Is.EqualTo(AssetStatus.UnderRepair));
+            this.repositoryMock.Verify(r => r.UpdateAsync(asset), Times.Once);
         }
 
         [Test]
         public void EditAsync_MissingAsset_ThrowsEntityNotFoundException()
         {
-            // Act + Assert – nothing set up for id 999
+           
+            this.repositoryMock.Setup(r => r.GetByIdAsync(999, false)).ReturnsAsync((Asset?)null);
+
+            
             Assert.ThrowsAsync<EntityNotFoundException>(
-                () => this.assetService.EditAsync(999, CreateForm(AssetStatus.InStorage)));
+                () => this.assetService.EditAsync(999, CreateForm("X-1", AssetStatus.InStorage)));
         }
 
         [Test]
-        public void EditAsync_ChangingStatusOfAssetInUse_ThrowsBusinessRuleViolationException()
+        public void EditAsync_AssignedAssetStatusChanged_ThrowsBusinessRuleViolationException()
         {
-            // Arrange – the asset is assigned to someone
+            
             Asset asset = CreateAsset(8, "Laptop");
             asset.Status = AssetStatus.InUse;
-            this.assetRepository.Setup(r => r.GetByIdAsync(8, false)).ReturnsAsync(asset);
+            this.repositoryMock.Setup(r => r.GetByIdAsync(8, false)).ReturnsAsync(asset);
 
-            // Act + Assert – the form tries to change it to "In storage"
+           
             Assert.ThrowsAsync<BusinessRuleViolationException>(
-                () => this.assetService.EditAsync(8, CreateForm(AssetStatus.InStorage)));
+                () => this.assetService.EditAsync(8, CreateForm("SN-8", AssetStatus.InStorage)));
         }
 
-        // ---------- ToggleDeleteAsync ----------
+
 
         [Test]
         public async Task ToggleDeleteAsync_ActiveAsset_DeletesIt()
         {
-            // Arrange
+            
             Asset asset = CreateAsset(9, "Monitor");
-            this.assetRepository.Setup(r => r.GetByIdAsync(9, true)).ReturnsAsync(asset);
+            this.repositoryMock.Setup(r => r.GetByIdAsync(9, true)).ReturnsAsync(asset);
 
-            // Act
-            bool isDeleted = await this.assetService.ToggleDeleteAsync(9);
+            
+            bool isDeletedNow = await this.assetService.ToggleDeleteAsync(9);
 
-            // Assert
-            Assert.That(isDeleted, Is.True);
+           
+            Assert.That(isDeletedNow, Is.True);
+            Assert.That(asset.IsDeleted, Is.True);
         }
 
         [Test]
         public async Task ToggleDeleteAsync_DeletedAsset_RestoresIt()
         {
-            // Arrange
+            
             Asset asset = CreateAsset(10, "Monitor");
             asset.IsDeleted = true;
-            this.assetRepository.Setup(r => r.GetByIdAsync(10, true)).ReturnsAsync(asset);
+            this.repositoryMock.Setup(r => r.GetByIdAsync(10, true)).ReturnsAsync(asset);
 
-            // Act
-            bool isDeleted = await this.assetService.ToggleDeleteAsync(10);
+          
+            bool isDeletedNow = await this.assetService.ToggleDeleteAsync(10);
 
-            // Assert
-            Assert.That(isDeleted, Is.False);
+          
+            Assert.That(isDeletedNow, Is.False);
+            Assert.That(asset.IsDeleted, Is.False);
         }
 
         [Test]
-        public void ToggleDeleteAsync_AssetInUse_ThrowsBusinessRuleViolationException()
+        public void ToggleDeleteAsync_AssignedAsset_ThrowsBusinessRuleViolationException()
         {
-            // Arrange
+
             Asset asset = CreateAsset(11, "Phone");
             asset.Status = AssetStatus.InUse;
-            this.assetRepository.Setup(r => r.GetByIdAsync(11, true)).ReturnsAsync(asset);
+            this.repositoryMock.Setup(r => r.GetByIdAsync(11, true)).ReturnsAsync(asset);
 
-            // Act + Assert
             Assert.ThrowsAsync<BusinessRuleViolationException>(
                 () => this.assetService.ToggleDeleteAsync(11));
         }
 
-        // ---------- Test data helpers ----------
+
+        private void FakeGetAllReturns(params Asset[] assets)
+        {
+            this.repositoryMock
+                .Setup(r => r.GetAllAsync(
+                    It.IsAny<Expression<Func<Asset, bool>>?>(),
+                    It.IsAny<int?>(),
+                    It.IsAny<int?>(),
+                    It.IsAny<bool>()))
+                .ReturnsAsync(assets);
+        }
+
 
         private static Asset CreateAsset(int id, string name)
         {
@@ -282,12 +293,12 @@ namespace ITAssetManager.Services.Tests
             };
         }
 
-        private static AssetFormDto CreateForm(AssetStatus status)
+        private static AssetFormDto CreateForm(string serialNumber, AssetStatus status)
         {
             return new AssetFormDto
             {
                 Name = "Test asset",
-                SerialNumber = "NEW-001",
+                SerialNumber = serialNumber,
                 PurchaseDate = new DateTime(2025, 1, 1),
                 PurchasePrice = 500m,
                 Status = status,

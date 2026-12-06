@@ -40,7 +40,7 @@ namespace ITAssetManager.Web.Infrastructure.Extensions
 
             foreach (Type interfaceType in interfaces)
             {
-
+                    
                 Type implementationType = allTypes
                     .Single(t => t.IsClass &&
                                  !t.IsAbstract &&

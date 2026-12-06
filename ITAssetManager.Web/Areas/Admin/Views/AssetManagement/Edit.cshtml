@@ -1,0 +1,21 @@
+﻿@model ITAssetManager.ViewModels.Admin.AssetManagement.AssetFormViewModel
+
+@{
+    ViewData["Title"] = "Edit asset";
+}
+
+<h1 class="h3 mb-3">Edit asset</h1>
+
+<form asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post">
+    <partial name="_AssetFormFields" model="Model" />
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

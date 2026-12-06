@@ -4,7 +4,6 @@ using ITAssetManager.Data.Seeding;
 using ITAssetManager.Data.Seeding.Contracts;
 using ITAssetManager.Services.AutoMapping;
 using ITAssetManager.Services.Core;
-//using ITAssetManager.Services.AutoMapping;
 using ITAssetManager.Services.Models.Assets;
 using ITAssetManager.ViewModels.Assets;
 using ITAssetManager.Web.Infrastructure.Extensions;
@@ -36,19 +35,14 @@ namespace ITAssetManager.Web
             {
                 builder.Configuration.GetSection("Identity").Bind(options);
             })
-            .AddRoles<IdentityRole>()
+            .AddRoles<IdentityRole>() 
             .AddEntityFrameworkStores<AssetManagerDbContext>();
-
             builder.Services.RegisterRepositories(typeof(AssetRepository));
-
             builder.Services.RegisterApplicationServices(typeof(AssetService));
-
             AutoMapperConfig.RegisterMappings(
                 typeof(AssetAllDto).Assembly,
                 typeof(AssetIndexViewModel).Assembly);
-
             builder.Services.AddSingleton(AutoMapperConfig.MapperInstance);
-
             builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
 
             builder.Services.AddControllersWithViews(options =>
@@ -68,6 +62,12 @@ namespace ITAssetManager.Web
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
+            app.UseRequestLocalization(options =>
+            {
+                options.SetDefaultCulture("en-US");
+                options.AddSupportedCultures("en-US");
+                options.AddSupportedUICultures("en-US");
+            });
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
@@ -76,12 +76,14 @@ namespace ITAssetManager.Web
 
             app.UseAuthentication();
             app.UseAuthorization();
+            app.MapControllerRoute(
+                name: "areas",
+                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
             app.MapRazorPages();
-
             await app.SeedIdentityAsync();
 
             await app.RunAsync();
