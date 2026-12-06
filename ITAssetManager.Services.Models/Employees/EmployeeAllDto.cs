@@ -1,10 +1,6 @@
 ﻿using ITAssetManager.DataModels;
 using ITAssetManager.Services.AutoMapping;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace ITAssetManager.Services.Models.Employees
 {
@@ -21,5 +17,9 @@ namespace ITAssetManager.Services.Models.Employees
         public string? JobTitle { get; set; }
 
         public string? DepartmentName { get; set; }
+
+        public string? UserEmail { get; set; }
+
+        public bool IsDeleted { get; set; }
     }
 }
