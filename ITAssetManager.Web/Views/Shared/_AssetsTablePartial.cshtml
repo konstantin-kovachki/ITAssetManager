@@ -1,0 +1,36 @@
+﻿@model IEnumerable<ITAssetManager.ViewModels.Assets.AssetIndexViewModel>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No assets yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Serial number</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var asset in Model)
+                {
+                    <tr>
+                        <td>@asset.Name</td>
+                        <td>@asset.SerialNumber</td>
+                        <td><span class="badge bg-secondary">@asset.Status</span></td>
+                        <td class="text-end">
+                            <a asp-controller="Asset" asp-action="Details" asp-route-id="@asset.Id"
+                               class="btn btn-sm btn-outline-primary">Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+

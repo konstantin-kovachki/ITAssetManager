@@ -1,0 +1,13 @@
+﻿@model ITAssetManager.ViewModels.Categories.CategoryDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<a asp-action="Index" class="btn btn-link px-0 mb-2">&laquo; All categories</a>
+
+<h1 class="h3">@Model.Name</h1>
+<p class="text-muted">@Model.Description</p>
+
+<h2 class="h5 mt-4">Assets in this category</h2>
+<partial name="_AssetsTablePartial" model="Model.Assets" />
