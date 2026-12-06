@@ -42,5 +42,19 @@ namespace ITAssetManager.GCommon
         {
             public const string NotFoundMessage = "The requested department was not found.";
         }
+
+        public static class Employee
+        {
+            public const string NotFoundMessage = "The requested employee was not found.";
+            public const string EmailExistsMessage = "An employee with email \"{0}\" already exists.";
+            public const string InvalidDepartmentMessage = "Please choose a valid department.";
+            public const string UserAlreadyLinkedMessage = "This login account is already linked to another employee.";
+            public const string HasAssetsCannotDeleteMessage = "This employee still has assets. Return them before deleting the employee.";
+
+            public const string CreatedMessage = "Employee \"{0}\" was created successfully.";
+            public const string EditedMessage = "Employee \"{0}\" was updated successfully.";
+            public const string DeletedMessage = "The employee was deleted.";
+            public const string RestoredMessage = "The employee was restored.";
+        }
     }
 }
