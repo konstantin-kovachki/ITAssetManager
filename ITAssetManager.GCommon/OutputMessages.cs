@@ -32,5 +32,15 @@ namespace ITAssetManager.GCommon
             public const string AssignedAssetStatusLockedMessage = "This asset is assigned to an employee. Return it before changing its status.";
             public const string AssignedAssetCannotBeDeletedMessage = "This asset is assigned to an employee. Return it before deleting it.";
         }
+
+        public static class Category
+        {
+            public const string NotFoundMessage = "The requested category was not found.";
+        }
+
+        public static class Department
+        {
+            public const string NotFoundMessage = "The requested department was not found.";
+        }
     }
 }

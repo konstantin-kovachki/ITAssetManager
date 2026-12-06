@@ -25,5 +25,27 @@ namespace ITAssetManager.Data.Repositories
                 .OrderBy(d => d.Name)
                 .ToArrayAsync();
         }
+
+        public async Task<IEnumerable<Department>> GetAllWithAssetsAndEmployeesAsync()
+        {
+            return await this.DbContext
+                          .Departments
+                          .AsNoTracking()
+                          .Include(d => d.Assets)
+                          .Include(d => d.Employees)
+                          .OrderBy(d => d.Name)
+                          .ToArrayAsync();
+        }
+
+        public async Task<Department?> GetByIdWithAssetsAndEmployeesAsync(int id)
+        {
+            return await this.DbContext
+              .Departments
+              .AsNoTracking()
+              .Include(d => d.Assets)
+                  .ThenInclude(a => a.AssetCategory)
+              .Include(d => d.Employees)
+              .FirstOrDefaultAsync(d => d.Id == id);
+        }
     }
 }

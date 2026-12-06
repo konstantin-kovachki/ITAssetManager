@@ -10,6 +10,8 @@ namespace ITAssetManager.Data.Repositories.Contracts
     public interface IAssetCategoryRepository
     {
         Task<IEnumerable<AssetCategory>> GetAllAsync();
+        Task<IEnumerable<AssetCategory>> GetAllWithAssetsAsync();
+        Task<AssetCategory?> GetByIdWithAssetsAsync(int id);
         Task<bool> ExistsAsync(int id);
     }
 }
