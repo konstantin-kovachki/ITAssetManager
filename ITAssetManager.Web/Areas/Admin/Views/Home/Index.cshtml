@@ -17,3 +17,15 @@
         </div>
     </div>
 </div>
+
+<div class="col">
+    <div class="card h-100 shadow-sm">
+        <div class="card-body">
+            <h2 class="h5 card-title">Employees</h2>
+            <p class="display-6 mb-2">@ViewData["EmployeesCount"]</p>
+            <p class="text-muted small">employees (including deleted)</p>
+            <a asp-area="Admin" asp-controller="EmployeeManagement" asp-action="Index" class="btn btn-primary btn-sm">Manage employees</a>
+            <a asp-area="Admin" asp-controller="EmployeeManagement" asp-action="Create" class="btn btn-outline-primary btn-sm">Add employee</a>
+        </div>
+    </div>
+</div>

@@ -18,6 +18,10 @@ namespace ITAssetManager.ViewModels.Employees
 
         public string? DepartmentName { get; set; }
 
+        public string? UserEmail { get; set; }
+
+        public bool IsDeleted { get; set; }
+
         public string FullName => $"{this.FirstName} {this.LastName}";
     }
 }

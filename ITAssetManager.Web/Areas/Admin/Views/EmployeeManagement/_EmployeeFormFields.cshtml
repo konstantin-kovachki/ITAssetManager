@@ -1,0 +1,48 @@
+﻿@model ITAssetManager.ViewModels.Admin.EmployeeManagement.EmployeeFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="JobTitle" class="form-label"></label>
+        <input asp-for="JobTitle" class="form-control" />
+        <span asp-validation-for="JobTitle" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-for="DepartmentId" asp-items='new SelectList(Model.Departments, "Id", "Name")' class="form-select">
+            <option value="">-- choose --</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="UserId" class="form-label"></label>
+        @* Only login accounts that are not linked to another employee are listed. *@
+        <select asp-for="UserId" asp-items='new SelectList(Model.Users, "Id", "Email")' class="form-select">
+            <option value="">-- no account --</option>
+        </select>
+        <div class="form-text">The employee will see their assets on "My Assets" when logged in with this account.</div>
+        <span asp-validation-for="UserId" class="text-danger small"></span>
+    </div>
+</div>
+

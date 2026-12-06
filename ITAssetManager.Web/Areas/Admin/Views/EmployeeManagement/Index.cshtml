@@ -1,0 +1,73 @@
+﻿@model ITAssetManager.ViewModels.Admin.EmployeeManagement.EmployeesManageIndexViewModel
+
+@{
+    ViewData["Title"] = "Manage employees";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">Manage employees</h1>
+    <a asp-action="Create" class="btn btn-success">+ Add employee</a>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-9 col-md-10">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Search by name or email" />
+    </div>
+    <div class="col-3 col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<p class="text-muted small">@Model.TotalCount employees (including deleted)</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th class="d-none d-md-table-cell">Department</th>
+                <th class="d-none d-md-table-cell">Login account</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var employee in Model.Employees)
+            {
+                <tr class="@(employee.IsDeleted ? "table-secondary text-muted" : "")">
+                    <td>
+                        @employee.FullName
+                        @if (employee.IsDeleted)
+                        {
+                            <span class="badge bg-danger ms-1">Deleted</span>
+                        }
+                        <div class="small text-muted">@employee.JobTitle</div>
+                    </td>
+                    <td>@employee.Email</td>
+                    <td class="d-none d-md-table-cell">@employee.DepartmentName</td>
+                    <td class="d-none d-md-table-cell">@(employee.UserEmail ?? "—")</td>
+                    <td class="text-end text-nowrap">
+                        @if (!employee.IsDeleted)
+                        {
+                            <a asp-action="Edit" asp-route-id="@employee.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        }
+
+                        <form asp-action="ToggleDelete" asp-route-id="@employee.Id" method="post" class="d-inline">
+                            @if (employee.IsDeleted)
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_PaginationPartial" model="Model.Pagination" />
+
