@@ -1,0 +1,72 @@
+﻿@model ITAssetManager.ViewModels.Admin.AssignmentManagement.AssignmentsManageIndexViewModel
+
+@{
+    ViewData["Title"] = "Assignments";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">Assignments</h1>
+    <a asp-action="Create" class="btn btn-success">+ Assign asset</a>
+</div>
+
+
+<div class="btn-group mb-3" role="group">
+    <a asp-action="Index" class="btn btn-outline-secondary @(Model.ActiveOnly ? "" : "active")">All</a>
+    <a asp-action="Index" asp-route-ActiveOnly="true" class="btn btn-outline-secondary @(Model.ActiveOnly ? "active" : "")">Active only</a>
+</div>
+
+<p class="text-muted small">@Model.TotalCount assignments</p>
+
+@if (!Model.Assignments.Any())
+{
+    <div class="alert alert-info">No assignments yet.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Asset</th>
+                    <th>Employee</th>
+                    <th>Assigned</th>
+                    <th>Returned</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var assignment in Model.Assignments)
+                {
+                    <tr>
+                        <td>
+                            <a asp-area="" asp-controller="Asset" asp-action="Details" asp-route-id="@assignment.AssetId">@assignment.AssetName</a>
+                            <div class="small text-muted">@assignment.AssetSerialNumber</div>
+                        </td>
+                        <td>@assignment.EmployeeName</td>
+                        <td>@assignment.AssignedOn</td>
+                        <td>
+                            @if (assignment.IsActive)
+                            {
+                                <span class="badge bg-success">With employee</span>
+                            }
+                            else
+                            {
+                                @assignment.ReturnedOn
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (assignment.IsActive)
+                            {
+                                <form asp-action="Return" asp-route-id="@assignment.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Return</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<partial name="_PaginationPartial" model="Model.Pagination" />

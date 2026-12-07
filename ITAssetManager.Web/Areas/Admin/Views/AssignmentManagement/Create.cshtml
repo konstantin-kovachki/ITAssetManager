@@ -1,0 +1,46 @@
+﻿@model ITAssetManager.ViewModels.Admin.AssignmentManagement.AssignmentFormViewModel
+
+@{
+    ViewData["Title"] = "Assign asset";
+}
+
+<h1 class="h3 mb-3">Assign asset</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="AssetId" class="form-label"></label>
+            @* Only assets that are "In storage" are listed. *@
+            <select asp-for="AssetId" asp-items='new SelectList(Model.Assets, "Id", "Name")' class="form-select">
+                <option value="">-- choose an asset --</option>
+            </select>
+            <span asp-validation-for="AssetId" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="EmployeeId" class="form-label"></label>
+            <select asp-for="EmployeeId" asp-items='new SelectList(Model.Employees, "Id", "Name")' class="form-select">
+                <option value="">-- choose an employee --</option>
+            </select>
+            <span asp-validation-for="EmployeeId" class="text-danger small"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes" class="form-control" rows="2" placeholder="e.g. with charger and bag"></textarea>
+            <span asp-validation-for="Notes" class="text-danger small"></span>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success">Assign</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

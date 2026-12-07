@@ -29,3 +29,15 @@
         </div>
     </div>
 </div>
+
+<div class="col">
+    <div class="card h-100 shadow-sm">
+        <div class="card-body">
+            <h2 class="h5 card-title">Assignments</h2>
+            <p class="display-6 mb-2">@ViewData["ActiveAssignmentsCount"]</p>
+            <p class="text-muted small">assets currently with employees</p>
+            <a asp-area="Admin" asp-controller="AssignmentManagement" asp-action="Index" class="btn btn-primary btn-sm">View assignments</a>
+            <a asp-area="Admin" asp-controller="AssignmentManagement" asp-action="Create" class="btn btn-outline-primary btn-sm">Assign asset</a>
+        </div>
+    </div>
+</div>

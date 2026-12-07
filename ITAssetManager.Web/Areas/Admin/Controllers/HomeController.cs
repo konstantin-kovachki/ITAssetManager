@@ -7,11 +7,15 @@ namespace ITAssetManager.Web.Areas.Admin.Controllers
     {
         private readonly IAssetService assetService;
         private readonly IEmployeeService employeeService;
+        private readonly IAssignmentService assignmentService;
 
-        public HomeController(IAssetService assetService, IEmployeeService employeeService)
+        public HomeController(IAssetService assetService, 
+            IEmployeeService employeeService,
+            IAssignmentService assignmentService)
         {
             this.assetService = assetService;
             this.employeeService = employeeService;
+            this.assignmentService = assignmentService;
         }
 
         [HttpGet]
@@ -19,6 +23,8 @@ namespace ITAssetManager.Web.Areas.Admin.Controllers
         {
             ViewData["ActiveAssetsCount"] = await this.assetService.GetCountAsync(null, null);
             ViewData["EmployeesCount"] = await this.employeeService.GetCountAsync(null);
+            ViewData["ActiveAssignmentsCount"] = await this.assignmentService.GetCountAsync(activeOnly: true);
+
 
             return View();
         }

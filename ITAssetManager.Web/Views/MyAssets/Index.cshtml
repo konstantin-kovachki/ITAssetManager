@@ -1,0 +1,78 @@
+﻿@model ITAssetManager.ViewModels.Assignments.MyAssetsViewModel
+
+@{
+    ViewData["Title"] = "My assets";
+}
+
+<h1 class="h3 mb-3">My assets</h1>
+
+@if (!Model.IsLinkedToEmployee)
+{
+    <div class="alert alert-info">
+        Your account is not linked to an employee yet. Please ask an administrator to link it.
+    </div>
+}
+else
+{
+    <p class="text-muted">Equipment assigned to <strong>@Model.EmployeeName</strong>.</p>
+
+    <h2 class="h5 mt-4">Currently with me</h2>
+    @if (!Model.CurrentAssets.Any())
+    {
+        <p class="text-muted">You have no assets right now.</p>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+            @foreach (var item in Model.CurrentAssets)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h6 card-title">@item.AssetName</h3>
+                            <p class="card-text small text-muted mb-1">S/N: @item.AssetSerialNumber</p>
+                            <p class="card-text small mb-1">Since @item.AssignedOn</p>
+                            @if (!string.IsNullOrWhiteSpace(item.Notes))
+                            {
+                                <p class="card-text small fst-italic">@item.Notes</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <h2 class="h5 mt-5">History</h2>
+    @if (!Model.History.Any())
+    {
+        <p class="text-muted">No returned assets yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>Asset</th>
+                        <th>Serial number</th>
+                        <th>From</th>
+                        <th>To</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.History)
+                    {
+                        <tr>
+                            <td>@item.AssetName</td>
+                            <td>@item.AssetSerialNumber</td>
+                            <td>@item.AssignedOn</td>
+                            <td>@item.ReturnedOn</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+
