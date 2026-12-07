@@ -180,3 +180,23 @@ To run the tests in Visual Studio: **Test → Test Explorer → Run All**.
 
 - The project uses AutoMapper 14, the version used in the course. Visual Studio shows a security warning for this version. It is about mapping objects that reference themselves, which this project doesn't do, so the warning is turned off in the AutoMapping project.
 - When an administrator changes a user's role, the change works after that user logs in again.
+
+## Screenshots
+
+### Home page
+![Home page](screenshots/home.png)
+
+### Assets catalog
+![Assets catalog with search and pagination](screenshots/assets.png)
+
+### Asset details
+![Asset details](screenshots/asset-details.png)
+
+### Admin dashboard
+![Admin dashboard](screenshots/admin-dashboard.png)
+
+### Assigning an asset to an employee
+![Assign asset form](screenshots/assign-asset.png)
+
+### My Assets
+![My Assets page](screenshots/my-assets.png)
