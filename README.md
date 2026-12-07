@@ -148,7 +148,7 @@ In Visual Studio, right-click the **ITAssetManager.Web** project and choose **Ma
   },
   "UserSeed": {
     "AdminEmail": "admin@itassetmanager.com",
-    "AdminPassword": "Admin123"
+    "AdminPassword": "ChooseYourOwnPassword"
   }
 }
 ```
