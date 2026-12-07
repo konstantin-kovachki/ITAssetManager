@@ -68,7 +68,8 @@ namespace ITAssetManager.Services.Core
 
             if (!saved)
             {
-                throw new EntityPersistFailureException(ExceptionMessages.EntityPersistFailureMessage);
+                throw new EntityPersistFailureException(
+                    string.Format(ExceptionMessages.EntityPersistFailureMessage, nameof(Employee)));
             }
 
             return employee.Id;
@@ -91,7 +92,8 @@ namespace ITAssetManager.Services.Core
 
             if (!saved)
             {
-                throw new EntityPersistFailureException(ExceptionMessages.EntityPersistFailureMessage);
+                throw new EntityPersistFailureException(
+                    string.Format(ExceptionMessages.EntityPersistFailureMessage, nameof(Employee)));
             }
         }
 
@@ -103,8 +105,6 @@ namespace ITAssetManager.Services.Core
             {
                 throw new EntityNotFoundException(OutputMessages.Employee.NotFoundMessage);
             }
-
-            // Rule: an employee who still has assets can't be deleted.
             if (!employee.IsDeleted)
             {
                 bool hasAssets = await this.employeeRepository.HasActiveAssignmentsAsync(id);
@@ -121,7 +121,8 @@ namespace ITAssetManager.Services.Core
 
             if (!saved)
             {
-                throw new EntityPersistFailureException(ExceptionMessages.EntityPersistFailureMessage);
+                throw new EntityPersistFailureException(
+                    string.Format(ExceptionMessages.EntityPersistFailureMessage, nameof(Employee)));
             }
 
             return employee.IsDeleted;
@@ -133,8 +134,6 @@ namespace ITAssetManager.Services.Core
 
             return this.mapper.Map<IEnumerable<UserLookupDto>>(users);
         }
-
-        // Checks that need the database. Used by both Create and Edit.
         private async Task CheckFormAsync(EmployeeFormDto model, int? editedEmployeeId)
         {
             bool emailTaken = await this.employeeRepository.EmailExistsAsync(model.Email, editedEmployeeId);
@@ -151,8 +150,6 @@ namespace ITAssetManager.Services.Core
             {
                 throw new EntityNotFoundException(OutputMessages.Employee.InvalidDepartmentMessage);
             }
-
-            // The login account is optional – check it only when one was chosen.
             if (!string.IsNullOrEmpty(model.UserId))
             {
                 bool userExists = await this.employeeRepository.UserExistsAsync(model.UserId);

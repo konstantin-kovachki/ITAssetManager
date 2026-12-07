@@ -56,5 +56,17 @@ namespace ITAssetManager.GCommon
             public const string DeletedMessage = "The employee was deleted.";
             public const string RestoredMessage = "The employee was restored.";
         }
+
+        public static class Assignment
+        {
+            public const string NotFoundMessage = "The requested assignment was not found.";
+            public const string AssetNotAvailableMessage = "This asset is not available. Only assets \"In storage\" can be assigned.";
+            public const string EmployeeNotFoundMessage = "Please choose a valid employee.";
+            public const string AlreadyReturnedMessage = "This asset has already been returned.";
+            public const string ChangedMeanwhileMessage = "Someone else changed this asset at the same moment. Please try again.";
+
+            public const string AssignedMessage = "The asset was assigned successfully.";
+            public const string ReturnedMessage = "The asset was returned to storage.";
+        }
     }
 }
