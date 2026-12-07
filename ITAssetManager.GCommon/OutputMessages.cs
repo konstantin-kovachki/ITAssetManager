@@ -68,5 +68,16 @@ namespace ITAssetManager.GCommon
             public const string AssignedMessage = "The asset was assigned successfully.";
             public const string ReturnedMessage = "The asset was returned to storage.";
         }
+
+        public static class User
+        {
+            public const string NotFoundMessage = "The requested user was not found.";
+            public const string CannotChangeYourselfMessage = "You can't change your own role or delete your own account.";
+            public const string OperationFailedMessage = "The operation failed. Please try again.";
+
+            public const string AdminGrantedMessage = "{0} is now an administrator.";
+            public const string AdminRemovedMessage = "{0} is no longer an administrator.";
+            public const string DeletedMessage = "The user {0} was deleted.";
+        }
     }
 }
