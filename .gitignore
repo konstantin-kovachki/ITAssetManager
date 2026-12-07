@@ -365,3 +365,6 @@ FodyWeavers.xsd
 
    # Local machine settings 
    appsettings.Development.json
+
+coveragereport/
+TestResults/
