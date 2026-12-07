@@ -1,0 +1,61 @@
+﻿@model IEnumerable<ITAssetManager.ViewModels.Admin.UserManagement.UserIndexViewModel>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h1 class="h3 mb-3">Users</h1>
+
+<p class="text-muted small">
+    A role change takes effect the next time that user logs in.
+</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Role</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>
+                        @user.Email
+                        @if (user.IsCurrentUser)
+                        {
+                            <span class="badge bg-secondary ms-1">You</span>
+                        }
+                    </td>
+                    <td>
+                        @if (user.IsAdministrator)
+                        {
+                            <span class="badge bg-danger">Administrator</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-dark border">User</span>
+                        }
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <form asp-action="ToggleAdministrator" asp-route-id="@user.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-primary" disabled="@user.IsCurrentUser">
+                                @(user.IsAdministrator ? "Remove admin" : "Make admin")
+                            </button>
+                        </form>
+
+                        <form asp-action="Delete" asp-route-id="@user.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" disabled="@user.IsCurrentUser">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
