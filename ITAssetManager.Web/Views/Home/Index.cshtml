@@ -1,8 +1,68 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using ITAssetManager.GCommon
+@{
+    ViewData["Title"] = "Home";
+    bool isLoggedIn = User.Identity?.IsAuthenticated ?? false;
+    bool isAdmin = User.IsInRole(ApplicationConstants.AdministratorRoleName);
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+<section class="hero rounded-4 p-4 p-md-5 mb-5 text-white shadow">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-3">Know where every device is.</h1>
+            <p class="lead mb-4">
+                IT Asset Manager keeps track of your company's laptops, computers, monitors and phones –
+                who has them, since when, and what is still in storage.
+            </p>
+
+            @if (!isLoggedIn)
+            {
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light btn-lg me-2">Get started</a>
+                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-light btn-lg">Login</a>
+            }
+            else if (isAdmin)
+            {
+                <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-light btn-lg me-2">Open admin dashboard</a>
+                <a asp-controller="Asset" asp-action="Index" class="btn btn-outline-light btn-lg">Browse assets</a>
+            }
+            else
+            {
+                <a asp-controller="MyAssets" asp-action="Index" class="btn btn-light btn-lg me-2">My assets</a>
+                <a asp-controller="Asset" asp-action="Index" class="btn btn-outline-light btn-lg">Browse assets</a>
+            }
+        </div>
+    </div>
+</section>
+
+<h2 class="h4 mb-3">What you can do</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    <div class="col">
+        <div class="card feature-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon mb-3">1</div>
+                <h3 class="h5">Find any asset</h3>
+                <p class="text-muted mb-0">Search the catalog by name or serial number and filter by status.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card feature-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon mb-3">2</div>
+                <h3 class="h5">Assign and return</h3>
+                <p class="text-muted mb-0">Give equipment to employees and take it back, with full history.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card feature-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon mb-3">3</div>
+                <h3 class="h5">See your devices</h3>
+                <p class="text-muted mb-0">Employees open "My Assets" to see what is assigned to them.</p>
+            </div>
+        </div>
+    </div>
 </div>
+
