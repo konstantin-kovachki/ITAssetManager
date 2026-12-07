@@ -1,5 +1,3 @@
-using System.Diagnostics;
-using ITAssetManager.Web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,12 +6,6 @@ namespace ITAssetManager.Web.Controllers
     [AllowAnonymous]
     public class HomeController : BaseController
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
 
         public IActionResult Index()
         {
@@ -24,11 +16,18 @@ namespace ITAssetManager.Web.Controllers
         {
             return View();
         }
-
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View();
+        }
+        public IActionResult HttpError(int code)
+        {
+            if (code == 404)
+            {
+                return View("NotFound");
+            }
+            return View("Error");
         }
     }
 }

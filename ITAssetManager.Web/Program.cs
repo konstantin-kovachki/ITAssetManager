@@ -62,6 +62,9 @@ namespace ITAssetManager.Web
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
+
+            app.UseStatusCodePagesWithReExecute("/Home/HttpError", "?code={0}");
+
             app.UseRequestLocalization(options =>
             {
                 options.SetDefaultCulture("en-US");
